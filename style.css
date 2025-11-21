@@ -1,0 +1,196 @@
+:root {
+    --primary-color: #5d3f86; /* 紫色调 */
+    --light-gray: #f0f0f5;
+    --dark-gray: #666;
+    --progress-color: #2196F3;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--light-gray);
+}
+
+#player-card {
+    width: 380px;
+    background-color: white;
+    padding: 20px;
+    padding-bottom: 40px; /* 底部留白 */
+    border-radius: 20px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+}
+
+/* --- 顶部视觉效果 (CD & Memory Card) 简化版 --- */
+#cd-visual {
+    position: relative;
+    width: 100%;
+    height: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+#cd-disc {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    /* 模拟紫色的CD反光效果 */
+    background: radial-gradient(circle at 70% 30%, #a881f1, #8b60ed, var(--primary-color));
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+#memory-card {
+    position: absolute;
+    top: 50px;
+    left: 40px;
+    width: 120px;
+    height: 80px;
+    background: #222;
+    border-radius: 5px;
+    transform: rotate(-5deg); /* 略微倾斜 */
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#album-art-thumb {
+    width: 60px;
+    height: 60px;
+    background-color: pink; /* 专辑封面占位 */
+    border-radius: 3px;
+    /* 模拟 La La Land 封面 */
+    background-image: url('https://picsum.photos/60/60?random=1');
+    background-size: cover;
+}
+
+/* --- 歌曲信息和互动区 --- */
+#track-info {
+    text-align: left;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+#track-title {
+    font-size: 1.4em;
+    font-weight: bold;
+    color: #333;
+    margin: 0;
+    width: 100%;
+}
+
+#artist-name {
+    font-size: 1em;
+    color: var(--dark-gray);
+    margin-right: 10px;
+}
+
+.tag {
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 0.7em;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-weight: bold;
+}
+
+#engagement {
+    position: absolute;
+    top: 300px; /* 调整位置使其与进度条对齐 */
+    right: 30px;
+    display: flex;
+    gap: 15px;
+}
+
+.stat {
+    font-size: 0.9em;
+    color: var(--dark-gray);
+    display: flex;
+    align-items: center;
+}
+
+.icon {
+    font-size: 1.2em;
+    margin-right: 4px;
+    color: var(--dark-gray);
+}
+
+
+/* --- 进度条 --- */
+#progress-bar-area {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 50px;
+    margin-bottom: 30px;
+}
+
+#progress-container {
+    flex-grow: 1;
+    height: 4px;
+    background-color: var(--light-gray);
+    border-radius: 2px;
+    margin: 0 10px;
+    cursor: pointer;
+    position: relative;
+}
+
+#progress-bar {
+    height: 100%;
+    width: 0%; /* JS controls this */
+    background-color: var(--progress-color);
+    border-radius: 2px;
+    transition: width 0.1s linear;
+}
+
+.time {
+    font-size: 0.8em;
+    color: var(--dark-gray);
+}
+
+
+/* --- 底部控制按钮 --- */
+#controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 80%;
+    margin: 0 auto;
+}
+
+.control-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--dark-gray);
+    padding: 10px;
+    transition: color 0.2s, transform 0.1s;
+}
+
+.control-btn:hover {
+    color: var(--primary-color);
+}
+
+.control-btn .icon {
+    font-size: 1.8em;
+    font-family: sans-serif;
+    line-height: 1;
+}
+
+.large-btn {
+    /* Play/Pause 按钮放大 */
+    font-size: 1.8em; 
+    color: var(--primary-color);
+}
+
+.large-btn .icon {
+    font-size: 2.2em;
+}
